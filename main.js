@@ -1215,11 +1215,12 @@ class UltimateUpdater extends utils.Adapter {
 				return;
 			}
 			const status = await this.queue(() => this.api().getStatus());
+			// only targets that show pending updates; a shut down VM/CT was not checked (counts unknown) -
+			// it stays a candidate, so that the setting below decides whether it is updated or skipped
+			const pending = t => (t.security_updates || 0) > 0 || (!securityOnly && (t.normal_updates || 0) > 0);
+			const unknown = t => this.isStopped(t) && t.security_updates == null && t.normal_updates == null;
 			const candidates = ((status && status.targets) || []).filter(
-				t =>
-					t.type !== "host" &&
-					!this.isExcluded(t) &&
-					((t.security_updates || 0) > 0 || (!securityOnly && (t.normal_updates || 0) > 0)),
+				t => t.type !== "host" && !this.isExcluded(t) && (pending(t) || unknown(t)),
 			);
 			// "running" (default): shut down VMs/CTs are skipped – Ultimate Updater only updates them
 			// if STOPPED_CONTAINER/STOPPED_VM is enabled in its update.conf, otherwise the job fails

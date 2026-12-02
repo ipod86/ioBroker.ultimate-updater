@@ -123,6 +123,9 @@ The adapter uses the documented, versioned integration API v1 of Ultimate Update
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (ipod86) fix: shut down VMs/CTs (not checked, so without update numbers) follow the setting for shut down VMs/CTs again in collective updates; 0.2.2 was not published
+
 ### 0.2.2 (2026-12-02)
 * (ipod86) change: "Update all VMs/CTs" only updates the VMs/CTs that show pending updates – the others are no longer touched; press "Check all" first for fresh numbers
 
