@@ -688,7 +688,7 @@ class UltimateUpdater extends utils.Adapter {
 			native: {},
 		});
 		await this.button("checkAll", "Check all targets incl. hosts (no update)");
-		await this.button("updateAllVmsCts", "Update all VMs/CTs (without hosts)");
+		await this.button("updateAllVmsCts", "Update all VMs/CTs with pending updates (without hosts)");
 		await this.button(
 			"updateSecurityOnly",
 			"Full update of the VMs/CTs that have security updates (without hosts)",
@@ -1186,10 +1186,15 @@ class UltimateUpdater extends utils.Adapter {
 	 * when the previous job has finished (Ultimate Updater answers 202 when a job starts, not when
 	 * it ends). Hosts and excluded targets are skipped.
 	 *
+	 * Only targets with pending updates (as shown since the last check) are updated – whoever wants the
+	 * others checked first presses "Check all".
+	 *
 	 * @param {boolean} securityOnly - only targets that have security updates (they still get a full update)
 	 */
 	async runBulkUpdate(securityOnly) {
-		const label = securityOnly ? "Update of the VMs/CTs with security updates" : "Update of all VMs/CTs";
+		const label = securityOnly
+			? "Update of the VMs/CTs with security updates"
+			: "Update of the VMs/CTs with pending updates";
 		if (this.bulk) {
 			this.log.warn(`A collective update is already running – ${label} not started.`);
 			return;
@@ -1211,7 +1216,10 @@ class UltimateUpdater extends utils.Adapter {
 			}
 			const status = await this.queue(() => this.api().getStatus());
 			const candidates = ((status && status.targets) || []).filter(
-				t => t.type !== "host" && !this.isExcluded(t) && (!securityOnly || (t.security_updates || 0) > 0),
+				t =>
+					t.type !== "host" &&
+					!this.isExcluded(t) &&
+					((t.security_updates || 0) > 0 || (!securityOnly && (t.normal_updates || 0) > 0)),
 			);
 			// "running" (default): shut down VMs/CTs are skipped – Ultimate Updater only updates them
 			// if STOPPED_CONTAINER/STOPPED_VM is enabled in its update.conf, otherwise the job fails

@@ -71,7 +71,7 @@ The Web UI login with a Proxmox account is deliberately not supported: it needs 
 | `targets.<…>.checkNow` | Check this host/VM/CT (no update) |
 | `targets.<…>.updateNow` | Update this host/VM/CT (hosts via node update, guests are not touched) |
 | `checkAll` | Check all targets including hosts |
-| `updateAllVmsCts` | Update all VMs/CTs, hosts and excluded targets skipped |
+| `updateAllVmsCts` | Update all VMs/CTs that show pending updates (press `checkAll` first for fresh numbers); hosts and excluded targets skipped |
 | `updateSecurityOnly` | **Full** update of the VMs/CTs that have pending security updates, hosts and excluded targets skipped. Ultimate Updater has no security-only update, so all pending updates of these targets are installed. |
 | `bulk.stop` | Stop a running collective update after the current target |
 | `targets.<…>.reboot` | Reboot this host/VM/CT – only exists if reboot buttons are allowed and the target needs a reboot |
@@ -87,7 +87,7 @@ The adapter brings the widget **"Ultimate Updater table"** (a web component, usa
 
 ![Ultimate Updater table](https://raw.githubusercontent.com/ipod86/ioBroker.ultimate-updater/main/docs/widget_en.jpg)
 
-- Summary line with progress of "check all" and collective updates, buttons *Check all*, *Update all VMs/CTs* and *Only with security updates*
+- Summary line with progress of "check all" and collective updates, buttons *Check all*, *Update all with updates* and *Only with security updates*
 - Per system: status dot, type and ID, flags (reboot, running, failed), check/update/reboot buttons as icons or text
 - Failed jobs: the reason and the last log lines open below the row (the log is read only when opened)
 - Questions before updates and reboots appear right below the pressed row
@@ -123,6 +123,8 @@ The adapter uses the documented, versioned integration API v1 of Ultimate Update
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (ipod86) change: "Update all VMs/CTs" only updates the VMs/CTs that show pending updates – the others are no longer touched; press "Check all" first for fresh numbers
 ### 0.2.1 (2026-11-14)
 * (ipod86) fix: web component loads much faster and in one step (all targets and jobs in the new state `widget.data`); confirmation box no longer white in some themes
 
