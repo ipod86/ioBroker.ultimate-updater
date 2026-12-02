@@ -5,7 +5,7 @@
     "news": {
       "0.2.3": {
         "en": "fix: shut down VMs/CTs (not checked, so without update numbers) follow the setting for shut down VMs/CTs again in collective updates; 0.2.2 was not published",
-        "de": "Fix: VMs/CTs herunterfahren (nicht markiert, also ohne Update-Nummern), bei Sammelupdates erneut beachten; 0.2.2 wurde nicht veröffentlicht",
+        "de": "Fix: ausgeschaltete VMs/CTs (nicht geprüft, daher ohne Update-Zahlen) folgen bei Sammel-Updates wieder der Einstellung für ausgeschaltete VMs/CTs; 0.2.2 wurde nicht veröffentlicht",
         "ru": "исправлено: выключите виртуальные машины/CTS (не отмечены, поэтому без номеров обновлений) следуйте настройке повторного отключения VMS/CT в коллективных обновлениях; версия 0.2.2 не была опубликована",
         "pt": "correção: desligar VMS/CTs (não marcado, sem números de atualização) siga a configuração para desligar VMS/CTs novamente; 0.2.2 não foi publicado",
         "nl": "oplossing: VMS/CT's uitschakelen (niet aangevinkt, dus zonder updatenummers) volg de instelling voor uitschakeling van VMS/CT's opnieuw in collectieve updates; 0.2.2 is niet gepubliceerd",
