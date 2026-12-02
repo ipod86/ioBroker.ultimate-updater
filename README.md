@@ -123,7 +123,7 @@ The adapter uses the documented, versioned integration API v1 of Ultimate Update
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.2.3 (2026-12-02)
 * (ipod86) fix: shut down VMs/CTs (not checked, so without update numbers) follow the setting for shut down VMs/CTs again in collective updates; 0.2.2 was not published
 
 ### 0.2.2 (2026-12-02)
@@ -137,13 +137,6 @@ The adapter uses the documented, versioned integration API v1 of Ultimate Update
 
 ### 0.1.3 (2026-11-14)
 * (ipod86) fix: one notification per category and status refresh with all targets, instead of one per target – the notification manager sent the open ones again for every single notification (repeated Telegram messages)
-
-### 0.1.2 (2026-11-12)
-* (ipod86) fix: object fields of the API (e.g. `error`, `skip_reason`) are always channels; null clears their states; broken objects are repaired on start
-* (ipod86) fix: log messages of notifications are always English
-* (ipod86) fix: unhandled promise rejections in background tasks; waits end right away on stop
-* (ipod86) fix: no default IP address, a missing address is reported
-* (ipod86) chore: only the buttons are subscribed; title "Ultimate Updater" in all languages; README notes the permission for name and icon
 
 Older changelogs are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

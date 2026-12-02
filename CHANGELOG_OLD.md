@@ -2,6 +2,13 @@
 
 ### 0.0.1 (2026-10-17)
 * (ipod86) initial release
+## 0.1.2 (2026-11-12)
+* (ipod86) fix: object fields of the API (e.g. `error`, `skip_reason`) are always channels; null clears their states; broken objects are repaired on start
+* (ipod86) fix: log messages of notifications are always English
+* (ipod86) fix: unhandled promise rejections in background tasks; waits end right away on stop
+* (ipod86) fix: no default IP address, a missing address is reported
+* (ipod86) chore: only the buttons are subscribed; title "Ultimate Updater" in all languages; README notes the permission for name and icon
+
 ## 0.1.1 (2026-10-25)
 * (ipod86) release published by the GitHub workflow (trusted publishing); news only for versions on npm; normalized repository URL
 

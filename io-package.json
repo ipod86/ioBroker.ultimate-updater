@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ultimate-updater",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "news": {
+      "0.2.3": {
+        "en": "fix: shut down VMs/CTs (not checked, so without update numbers) follow the setting for shut down VMs/CTs again in collective updates; 0.2.2 was not published",
+        "de": "Fix: VMs/CTs herunterfahren (nicht markiert, also ohne Update-Nummern), bei Sammelupdates erneut beachten; 0.2.2 wurde nicht veröffentlicht",
+        "ru": "исправлено: выключите виртуальные машины/CTS (не отмечены, поэтому без номеров обновлений) следуйте настройке повторного отключения VMS/CT в коллективных обновлениях; версия 0.2.2 не была опубликована",
+        "pt": "correção: desligar VMS/CTs (não marcado, sem números de atualização) siga a configuração para desligar VMS/CTs novamente; 0.2.2 não foi publicado",
+        "nl": "oplossing: VMS/CT's uitschakelen (niet aangevinkt, dus zonder updatenummers) volg de instelling voor uitschakeling van VMS/CT's opnieuw in collectieve updates; 0.2.2 is niet gepubliceerd",
+        "fr": "correctif : arrêtez les VM/CT (non coché, donc sans numéro de mise à jour), suivez le réglage pour arrêter les VM/CT dans les mises à jour collectives ; la 0.2.2 n'a pas été publiée",
+        "it": "correzione: spegni VM/CT (non selezionato, quindi senza numeri di aggiornamento) negli aggiornamenti collettivi; 0.2.2 non è stato pubblicato",
+        "es": "solución: cerrar VMS/CT (no está marcado, por lo que sin números de actualización) vuelva a seguir el ajuste de VMS/CT en las actualizaciones colectivas; 0.2.2 no se publicó",
+        "pl": "poprawka: zamknij VMS/CTS (nie zaznaczono, więc bez numerów aktualizacji) postępuj zgodnie z ustawieniem zamknięcia VMS/CTS ponownie w zbiorowych aktualizacjach; 0.2.2 nie został opublikowany",
+        "uk": "виправлення: вимкніть VMS/CTS (не перевірено, тому без номерів оновлень) виконайте налаштування для вимкнення VMS/CTS знову в колективних оновленнях; 0.2.2 не опубліковано",
+        "zh-cn": "修复：关闭虚拟机/CTS（未选中，因此没有更新编号）在集体更新中再次按照关闭虚拟机/CTS 的设置进行操作；0.2.2 未发布"
+      },
       "0.2.2": {
         "en": "change: \"Update all VMs/CTs\" only updates the VMs/CTs that show pending updates – the others are no longer touched; press \"Check all\" first for fresh numbers",
         "de": "Änderung: „Alle VMs/CTs updaten“ aktualisiert nur noch die VMs/CTs mit angezeigten Updates – die anderen werden nicht mehr angefasst; für frische Zahlen vorher „Alle prüfen“ drücken",
@@ -80,19 +93,6 @@
         "pl": "wydanie opublikowane przez workflow GitHub (trusted publishing); nowości tylko dla wersji na npm; znormalizowany adres URL repozytorium",
         "uk": "випуск опубліковано через GitHub workflow (trusted publishing); новини лише для версій на npm; нормалізована URL-адреса репозиторію",
         "zh-cn": "通过 GitHub 工作流发布（可信发布）；新闻仅保留 npm 上已有的版本；规范化仓库 URL"
-      },
-      "0.1.0": {
-        "en": "Breaking: only the API token (integration API v1, Ultimate Updater 5.2+) is supported, the Web UI login with a Proxmox user was removed\nnotifications name the target with ID and name (\"115 · iobroker\")\nwarning when HTTPS is switched off; running requests are aborted on stop; stable roles for time fields",
-        "de": "Breaking: nur noch Anmeldung per API-Token (Integrations-API v1, Ultimate Updater 5.2+), der Web-UI-Login mit Proxmox-Benutzer wurde entfernt\nBenachrichtigungen nennen das Ziel mit ID und Name („115 · iobroker“)\nWarnung, wenn HTTPS abgeschaltet ist; laufende Anfragen werden beim Stoppen abgebrochen; feste Rollen für Zeitfelder",
-        "ru": "Важно: поддерживается только API-токен (интеграционный API v1, Ultimate Updater 5.2+), вход через Web UI с пользователем Proxmox удалён\nуведомления называют цель по ID и имени («115 · iobroker»)\nпредупреждение при выключенном HTTPS; при остановке текущие запросы прерываются; постоянные роли для полей времени",
-        "pt": "Importante: só é suportado o token de API (API de integração v1, Ultimate Updater 5.2+), o login pela Web UI com utilizador Proxmox foi removido\nas notificações indicam o alvo com ID e nome (\"115 · iobroker\")\naviso quando o HTTPS está desligado; pedidos em curso são cancelados ao parar; papéis fixos para campos de tempo",
-        "nl": "Let op: alleen het API-token (integratie-API v1, Ultimate Updater 5.2+) wordt ondersteund, het inloggen via de Web UI met een Proxmox-gebruiker is verwijderd\nmeldingen noemen het doel met ID en naam (\"115 · iobroker\")\nwaarschuwing als HTTPS uit staat; lopende verzoeken worden bij stoppen afgebroken; vaste rollen voor tijdvelden",
-        "fr": "Important : seul le jeton d'API (API d'intégration v1, Ultimate Updater 5.2+) est pris en charge, la connexion par l'interface web avec un utilisateur Proxmox a été supprimée\nles notifications nomment la cible avec ID et nom (« 115 · iobroker »)\navertissement si HTTPS est désactivé ; les requêtes en cours sont annulées à l'arrêt ; rôles fixes pour les champs de temps",
-        "it": "Importante: è supportato solo il token API (API di integrazione v1, Ultimate Updater 5.2+), l'accesso tramite Web UI con utente Proxmox è stato rimosso\nle notifiche indicano il target con ID e nome (\"115 · iobroker\")\navviso quando HTTPS è disattivato; le richieste in corso vengono interrotte all'arresto; ruoli fissi per i campi orari",
-        "es": "Importante: solo se admite el token de API (API de integración v1, Ultimate Updater 5.2+), se eliminó el inicio de sesión por la Web UI con usuario de Proxmox\nlas notificaciones nombran el destino con ID y nombre (\"115 · iobroker\")\naviso cuando HTTPS está desactivado; las solicitudes en curso se cancelan al detenerse; roles fijos para los campos de tiempo",
-        "pl": "Uwaga: obsługiwany jest tylko token API (integracyjne API v1, Ultimate Updater 5.2+), logowanie przez Web UI użytkownikiem Proxmox usunięto\npowiadomienia podają cel z ID i nazwą („115 · iobroker”)\nostrzeżenie przy wyłączonym HTTPS; trwające zapytania są przerywane przy zatrzymaniu; stałe role dla pól czasu",
-        "uk": "Важливо: підтримується лише API-токен (інтеграційний API v1, Ultimate Updater 5.2+), вхід через Web UI з користувачем Proxmox вилучено\nсповіщення називають ціль за ID та назвою («115 · iobroker»)\nпопередження, якщо HTTPS вимкнено; поточні запити перериваються під час зупинки; сталі ролі для полів часу",
-        "zh-cn": "重大变更：仅支持 API 令牌（集成 API v1，Ultimate Updater 5.2+），已移除使用 Proxmox 用户的 Web UI 登录\n通知中以 ID 和名称标识目标（“115 · iobroker”）\nHTTPS 关闭时发出警告；停止时中止正在进行的请求；时间字段使用固定角色"
       }
     },
     "titleLang": {
