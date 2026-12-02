@@ -123,7 +123,7 @@ Der Adapter nutzt die dokumentierte, versionierte Integrations-API v1 von Ultima
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.2.3 (2026-12-02)
 * (ipod86) Fix: ausgeschaltete VMs/CTs (nicht geprüft, daher ohne Update-Zahlen) folgen bei Sammel-Updates wieder der Einstellung für ausgeschaltete VMs/CTs; 0.2.2 wurde nicht veröffentlicht
 
 ### 0.2.2 (2026-12-02)
