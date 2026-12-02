@@ -5,7 +5,7 @@
     "news": {
       "0.2.2": {
         "en": "change: \"Update all VMs/CTs\" only updates the VMs/CTs that show pending updates – the others are no longer touched; press \"Check all\" first for fresh numbers",
-        "de": "Änderung: „Alle VMs/CTs aktualisieren“ aktualisiert nur die ausstehenden VMs/CTs — die anderen bleiben unangetastet.",
+        "de": "Änderung: „Alle VMs/CTs updaten“ aktualisiert nur noch die VMs/CTs mit angezeigten Updates – die anderen werden nicht mehr angefasst; für frische Zahlen vorher „Alle prüfen“ drücken",
         "ru": "изменение: «Обновить все виртуальные машины/CT» обновляет только те виртуальные машины/CT, на которых отображаются отложенные обновления — остальные больше не трогаются; сначала нажмите «Проверить все», чтобы увидеть новые номера",
         "pt": "mudança: “Atualizar todas as VMS/CTs” só atualiza as que mostram atualizações pendentes — as outras não são mais tocadas.",
         "nl": "wijziging: „Alle VMS/CT's bijwerken” werkt alleen de VMS/CT's bij waarop updates in behandeling zijn — de andere worden niet meer aangeraakt; druk eerst op „Alles controleren” voor nieuwe cijfers",
