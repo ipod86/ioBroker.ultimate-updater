@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ultimate-updater",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "news": {
+      "0.2.2": {
+        "en": "change: \"Update all VMs/CTs\" only updates the VMs/CTs that show pending updates – the others are no longer touched; press \"Check all\" first for fresh numbers",
+        "de": "Änderung: „Alle VMs/CTs aktualisieren“ aktualisiert nur die ausstehenden VMs/CTs — die anderen bleiben unangetastet.",
+        "ru": "изменение: «Обновить все виртуальные машины/CT» обновляет только те виртуальные машины/CT, на которых отображаются отложенные обновления — остальные больше не трогаются; сначала нажмите «Проверить все», чтобы увидеть новые номера",
+        "pt": "mudança: “Atualizar todas as VMS/CTs” só atualiza as que mostram atualizações pendentes — as outras não são mais tocadas.",
+        "nl": "wijziging: „Alle VMS/CT's bijwerken” werkt alleen de VMS/CT's bij waarop updates in behandeling zijn — de andere worden niet meer aangeraakt; druk eerst op „Alles controleren” voor nieuwe cijfers",
+        "fr": "changement : « Mettre à jour toutes les VM/CT » ne met à jour que les VM/CT en attente, les autres ne sont plus touchées ; appuyez d'abord sur « Tout vérifier »",
+        "it": "modifica: «Aggiorna tutte le VM/CT» aggiorna solo le VM/CT in sospeso: le altre non vengono più toccate; prema prima «Controlla tutto»",
+        "es": "cambio: «Actualizar todas las VM/CT» solo actualiza las VM/CT que muestran actualizaciones pendientes; las demás ya no se tocan; pulse primero «Comprobar todas» para ver números nuevos",
+        "pl": "zmiana: „Aktualizuj wszystkie VMS/CT” aktualizuje tylko te VMS/CT, które pokazują oczekujące aktualizacje - pozostałe nie są już dotykane; najpierw naciśnij „Sprawdź wszystko”, aby uzyskać nowe numery",
+        "uk": "зміна: «Оновити всі VMS/CT» оновлює лише VMS/CT, які показують очікувані оновлення - інші більше не торкаються; спочатку натисніть «Перевірити все» для нових номерів",
+        "zh-cn": "更改：“更新所有虚拟机/CT” 仅更新显示待更新的虚拟机/CT，其他虚拟机/CT 不再被触摸；请先按 “全部检查” 以获取新数字"
+      },
       "0.2.1": {
         "en": "fix: web component loads much faster and in one step (all targets and jobs in the new state `widget.data`); confirmation box no longer white in some themes",
         "de": "Fix: Webkomponente lädt viel schneller und in einem Schritt (alle Ziele und Jobs im Status `widget.data`); bei manchen Themes ist das Bestätigungsfeld nicht mehr weiß",

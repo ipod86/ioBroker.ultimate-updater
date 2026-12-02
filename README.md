@@ -123,8 +123,9 @@ The adapter uses the documented, versioned integration API v1 of Ultimate Update
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.2.2 (2026-12-02)
 * (ipod86) change: "Update all VMs/CTs" only updates the VMs/CTs that show pending updates – the others are no longer touched; press "Check all" first for fresh numbers
+
 ### 0.2.1 (2026-11-14)
 * (ipod86) fix: web component loads much faster and in one step (all targets and jobs in the new state `widget.data`); confirmation box no longer white in some themes
 
@@ -140,9 +141,6 @@ The adapter uses the documented, versioned integration API v1 of Ultimate Update
 * (ipod86) fix: unhandled promise rejections in background tasks; waits end right away on stop
 * (ipod86) fix: no default IP address, a missing address is reported
 * (ipod86) chore: only the buttons are subscribed; title "Ultimate Updater" in all languages; README notes the permission for name and icon
-
-### 0.1.1 (2026-10-25)
-* (ipod86) release published by the GitHub workflow (trusted publishing); news only for versions on npm; normalized repository URL
 
 Older changelogs are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
