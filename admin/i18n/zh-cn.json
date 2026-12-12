@@ -30,5 +30,7 @@
 	"\"All\" only works if updating stopped guests is enabled in Ultimate Updater as well (STOPPED_CONTAINER / STOPPED_VM in update.conf) – it then starts them for the update and shuts them down again. Otherwise Ultimate Updater skips them and the job fails.": "只有在 Ultimate Updater 中也启用了更新已停止客户机（update.conf 中的 STOPPED_CONTAINER / STOPPED_VM）时，“全部”才有效——它会为更新启动它们，然后再次关闭。否则 Ultimate Updater 会跳过它们，任务失败。",
 	"API token: Ultimate Updater 5.2 or newer, HTTPS only. Create it on the host with \"ultimate-updater-api-token create iobroker --permissions read,logs,check,update,reboot,cancel\".": "API 令牌：需要 Ultimate Updater 5.2 或更高版本，仅限 HTTPS。在主机上使用 \"ultimate-updater-api-token create iobroker --permissions read,logs,check,update,reboot,cancel\" 创建。",
 	"API token": "API 令牌",
-	"A \"Key\" credential that contains the API token": "包含 API 令牌的“Key”类型凭据"
+	"A \"Key\" credential that contains the API token": "包含 API 令牌的“Key”类型凭据",
+	"Include hosts in collective updates": "批量更新时包含主机",
+	"Proxmox hosts with pending updates are updated as well – always last, after all VMs/CTs. There is no automatic reboot. Off by default.": "有待更新的 Proxmox 主机也会被更新——始终在所有虚拟机/容器之后最后进行。不会自动重启。默认关闭。"
 }

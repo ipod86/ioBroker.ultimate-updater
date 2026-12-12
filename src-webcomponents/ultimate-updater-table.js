@@ -27,7 +27,8 @@ const TXT = {
 		of: "von ca.",
 		job: { update: "Update", check: "Prüfung", other: "Job" },
 		runs: "läuft …",
-		confirmAll: "Alle VMs/CTs mit offenen Updates komplett aktualisieren?",
+		confirmAll:
+			"Alle VMs/CTs mit offenen Updates komplett aktualisieren? Hosts kommen nur mit, wenn das in den Adapter-Einstellungen aktiviert ist (dann zuletzt).",
 		confirmSec:
 			"Nur VMs/CTs mit offenen Sicherheitsupdates aktualisieren – dort werden ALLE offenen Updates installiert?",
 		confirmUpdate: name => `${name} aktualisieren?`,
@@ -70,7 +71,8 @@ const TXT = {
 		of: "of about",
 		job: { update: "Update", check: "Check", other: "Job" },
 		runs: "running …",
-		confirmAll: "Update all VMs/CTs with open updates completely?",
+		confirmAll:
+			"Update all VMs/CTs with open updates completely? Hosts are only included if enabled in the adapter settings (then last).",
 		confirmSec: "Update only VMs/CTs with open security updates – ALL open updates are installed there?",
 		confirmUpdate: name => `Update ${name}?`,
 		confirmReboot: name => `Reboot ${name} now?`,

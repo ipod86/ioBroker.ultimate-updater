@@ -688,11 +688,9 @@ class UltimateUpdater extends utils.Adapter {
 			native: {},
 		});
 		await this.button("checkAll", "Check all targets incl. hosts (no update)");
-		await this.button("updateAllVmsCts", "Update all VMs/CTs with pending updates (without hosts)");
-		await this.button(
-			"updateSecurityOnly",
-			"Full update of the VMs/CTs that have security updates (without hosts)",
-		);
+		const hostsNote = this.config.bulkIncludeHosts ? "hosts last" : "without hosts";
+		await this.button("updateAllVmsCts", `Update all VMs/CTs with pending updates (${hostsNote})`);
+		await this.button("updateSecurityOnly", `Full update of the VMs/CTs that have security updates (${hostsNote})`);
 		await this.channel("bulk", "Collective update");
 		await this.extendObject("bulk.active", {
 			type: "state",
@@ -1184,7 +1182,8 @@ class UltimateUpdater extends utils.Adapter {
 	/**
 	 * Collective update of VMs/CTs, one target after the other: the next update is only started
 	 * when the previous job has finished (Ultimate Updater answers 202 when a job starts, not when
-	 * it ends). Hosts and excluded targets are skipped.
+	 * it ends). Excluded targets are skipped; hosts only take part (as the last targets) if the setting
+	 * "bulkIncludeHosts" is on.
 	 *
 	 * Only targets with pending updates (as shown since the last check) are updated – whoever wants the
 	 * others checked first presses "Check all".
@@ -1192,9 +1191,10 @@ class UltimateUpdater extends utils.Adapter {
 	 * @param {boolean} securityOnly - only targets that have security updates (they still get a full update)
 	 */
 	async runBulkUpdate(securityOnly) {
+		const what = this.config.bulkIncludeHosts ? "VMs/CTs and hosts" : "VMs/CTs";
 		const label = securityOnly
-			? "Update of the VMs/CTs with security updates"
-			: "Update of the VMs/CTs with pending updates";
+			? `Update of the ${what} with security updates`
+			: `Update of the ${what} with pending updates`;
 		if (this.bulk) {
 			this.log.warn(`A collective update is already running – ${label} not started.`);
 			return;
@@ -1219,16 +1219,19 @@ class UltimateUpdater extends utils.Adapter {
 			// it stays a candidate, so that the setting below decides whether it is updated or skipped
 			const pending = t => (t.security_updates || 0) > 0 || (!securityOnly && (t.normal_updates || 0) > 0);
 			const unknown = t => this.isStopped(t) && t.security_updates == null && t.normal_updates == null;
-			const candidates = ((status && status.targets) || []).filter(
-				t => t.type !== "host" && !this.isExcluded(t) && (pending(t) || unknown(t)),
-			);
+			const all = (status && status.targets) || [];
+			const candidates = all.filter(t => t.type !== "host" && !this.isExcluded(t) && (pending(t) || unknown(t)));
 			// "running" (default): shut down VMs/CTs are skipped – Ultimate Updater only updates them
 			// if STOPPED_CONTAINER/STOPPED_VM is enabled in its update.conf, otherwise the job fails
 			const onlyRunning = this.config.bulkTargets !== "all";
-			const list = onlyRunning ? candidates.filter(t => !this.isStopped(t)) : candidates;
-			stoppedSkipped = candidates.length - list.length;
+			const guests = onlyRunning ? candidates.filter(t => !this.isStopped(t)) : candidates;
+			stoppedSkipped = candidates.length - guests.length;
+			// optional: hosts with pending updates come last, after all guests (no automatic reboot)
+			const withHosts = !!this.config.bulkIncludeHosts;
+			const hosts = withHosts ? all.filter(t => t.type === "host" && !this.isExcluded(t) && pending(t)) : [];
+			const list = [...guests, ...hosts];
 			this.log.info(
-				`${label}: ${list.length} targets, one after the other (hosts and excluded targets skipped${stoppedSkipped ? `, ${stoppedSkipped} shut down VMs/CTs skipped` : ""})`,
+				`${label}: ${list.length} targets, one after the other (${withHosts ? `${hosts.length} hosts last, ` : "hosts skipped, "}excluded targets skipped${stoppedSkipped ? `, ${stoppedSkipped} shut down VMs/CTs skipped` : ""})`,
 			);
 			await this.setStateChangedAsync("bulk.active", true, true);
 
@@ -1245,7 +1248,9 @@ class UltimateUpdater extends utils.Adapter {
 				await this.waitForJobs();
 				let res;
 				try {
-					res = await this.queue(() => this.api().update(t.id));
+					res = await this.queue(() =>
+						t.type === "host" ? this.api().updateNode(t.node) : this.api().update(t.id),
+					);
 				} catch (e) {
 					failed++;
 					this.log.warn(`Update of ${name} could not be started: ${e.message}`);

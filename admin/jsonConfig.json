@@ -182,6 +182,17 @@
 			"lg": 8,
 			"xl": 8
 		},
+		"bulkIncludeHosts": {
+			"type": "checkbox",
+			"label": "Include hosts in collective updates",
+			"help": "Proxmox hosts with pending updates are updated as well – always last, after all VMs/CTs. There is no automatic reboot. Off by default.",
+			"newLine": true,
+			"xs": 12,
+			"sm": 12,
+			"md": 12,
+			"lg": 8,
+			"xl": 8
+		},
 		"allowReboot": {
 			"type": "checkbox",
 			"label": "Allow reboot buttons",

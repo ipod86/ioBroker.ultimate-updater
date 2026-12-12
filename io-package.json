@@ -167,6 +167,7 @@
     "deleteStaleTargets": true,
     "excludeTargets": [],
     "bulkTargets": "running",
+    "bulkIncludeHosts": false,
     "allowReboot": false,
     "notifySecurity": true,
     "notifyReboot": true,

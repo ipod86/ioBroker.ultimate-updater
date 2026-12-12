@@ -30,5 +30,7 @@
 	"\"All\" only works if updating stopped guests is enabled in Ultimate Updater as well (STOPPED_CONTAINER / STOPPED_VM in update.conf) – it then starts them for the update and shuts them down again. Otherwise Ultimate Updater skips them and the job fails.": "«Усі» працює лише якщо в Ultimate Updater також увімкнено оновлення зупинених гостей (STOPPED_CONTAINER / STOPPED_VM в update.conf) – тоді він запускає їх для оновлення і потім знову вимикає. Інакше Ultimate Updater пропускає їх, і завдання завершується з помилкою.",
 	"API token: Ultimate Updater 5.2 or newer, HTTPS only. Create it on the host with \"ultimate-updater-api-token create iobroker --permissions read,logs,check,update,reboot,cancel\".": "API-токен: Ultimate Updater 5.2 або новіший, лише HTTPS. Створіть на хості: \"ultimate-updater-api-token create iobroker --permissions read,logs,check,update,reboot,cancel\".",
 	"API token": "API-токен",
-	"A \"Key\" credential that contains the API token": "Облікові дані типу «Key», що містять API-токен"
+	"A \"Key\" credential that contains the API token": "Облікові дані типу «Key», що містять API-токен",
+	"Include hosts in collective updates": "Включати хости в масове оновлення",
+	"Proxmox hosts with pending updates are updated as well – always last, after all VMs/CTs. There is no automatic reboot. Off by default.": "Хости Proxmox з очікуваними оновленнями також оновлюються – завжди останніми, після всіх ВМ/контейнерів. Автоматичного перезавантаження немає. За замовчуванням вимкнено."
 }
